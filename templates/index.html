@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Movie Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <h1>Gemini Movie Finder</h1>
+      <p>{{ count }} films to explore with keyword and semantic search.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    {% if setup %}<p class="notice">{{ setup }}</p>{% endif %}
+    <section class="panel" aria-labelledby="search-heading">
+      <h2 id="search-heading">Search the catalog</h2>
+      <form id="search-form" class="search-form">
+        <label>Title, genre, or plot
+          <input name="query" required maxlength="500" placeholder="e.g. a musician visiting the afterlife">
+        </label>
+        <label>Search mode
+          <select name="mode">
+            <option value="keyword">Keyword</option>
+            <option value="semantic">Semantic</option>
+            <option value="compare">Compare</option>
+          </select>
+        </label>
+        <button>Search</button>
+      </form>
+      <p id="search-status" role="status"></p>
+      <div id="results"></div>
+    </section>
+    <section class="panel" aria-labelledby="chat-heading">
+      <div class="section-heading">
+        <h2 id="chat-heading">Chat with Gemini</h2>
+        <button type="button" id="clear-chat" class="secondary">Clear chat</button>
+      </div>
+      <div id="messages" role="log" aria-label="Conversation"></div>
+      <form id="chat-form">
+        <label>Message
+          <textarea name="message" required maxlength="4000" rows="3" placeholder="Ask about a film, genre, or director"></textarea>
+        </label>
+        <div class="chat-controls">
+          <label>Temperature
+            <input name="temperature" type="number" min="0" max="2" step="any" placeholder="Model default">
+          </label>
+          <label>Top-p
+            <input name="top_p" type="number" min="0" max="1" step="any" placeholder="Model default">
+          </label>
+          <button>Send</button>
+        </div>
+      </form>
+      <p id="chat-status" role="status"></p>
+      <p id="metrics"></p>
+    </section>
+  </main>
+</body>
+</html>

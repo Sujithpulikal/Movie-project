@@ -1,0 +1,290 @@
+[
+  {
+    "id": "arrival",
+    "title": "Arrival",
+    "genres": [
+      "Science fiction",
+      "Drama"
+    ],
+    "description": "A linguist tries to decode the language of visitors whose arrival has brought the world to the brink of conflict."
+  },
+  {
+    "id": "interstellar",
+    "title": "Interstellar",
+    "genres": [
+      "Science fiction",
+      "Adventure"
+    ],
+    "description": "A former pilot travels beyond the solar system to look for a home for humanity as crops fail on Earth."
+  },
+  {
+    "id": "the-martian",
+    "title": "The Martian",
+    "genres": [
+      "Science fiction",
+      "Adventure"
+    ],
+    "description": "An astronaut stranded on Mars grows food and improvises repairs while a rescue team races against time."
+  },
+  {
+    "id": "moon",
+    "title": "Moon",
+    "genres": [
+      "Science fiction",
+      "Mystery"
+    ],
+    "description": "At an isolated lunar mine, a worker nearing the end of his contract discovers a secret about his employer and himself."
+  },
+  {
+    "id": "ex-machina",
+    "title": "Ex Machina",
+    "genres": [
+      "Science fiction",
+      "Thriller"
+    ],
+    "description": "A programmer visits a remote estate to assess a humanoid AI whose plans are difficult to read."
+  },
+  {
+    "id": "inception",
+    "title": "Inception",
+    "genres": [
+      "Science fiction",
+      "Thriller"
+    ],
+    "description": "A team slips into layered dreams to plant an idea in a target's mind."
+  },
+  {
+    "id": "spirited-away",
+    "title": "Spirited Away",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "description": "A girl takes a job at a bathhouse for spirits after her parents are transformed."
+  },
+  {
+    "id": "totoro",
+    "title": "My Neighbor Totoro",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "description": "Two sisters explore their new rural home and meet a gentle woodland creature."
+  },
+  {
+    "id": "wall-e",
+    "title": "WALL-E",
+    "genres": [
+      "Animation",
+      "Science fiction"
+    ],
+    "description": "A lonely waste-collecting robot finds a small plant and follows a visitor into space."
+  },
+  {
+    "id": "ratatouille",
+    "title": "Ratatouille",
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "description": "A rat with a gift for cooking partners with a kitchen worker in a Paris restaurant."
+  },
+  {
+    "id": "coco",
+    "title": "Coco",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "description": "A young musician crosses into the land of the dead and learns why his family banned music."
+  },
+  {
+    "id": "kikis-delivery-service",
+    "title": "Kiki's Delivery Service",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "description": "A young witch starts a courier business in a coastal town and struggles to regain her confidence."
+  },
+  {
+    "id": "knives-out",
+    "title": "Knives Out",
+    "genres": [
+      "Mystery",
+      "Comedy"
+    ],
+    "description": "A detective interviews the quarrelsome relatives of a wealthy novelist after his death."
+  },
+  {
+    "id": "rear-window",
+    "title": "Rear Window",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "description": "A photographer confined to his apartment suspects a neighbor of murder after watching the courtyard."
+  },
+  {
+    "id": "the-prestige",
+    "title": "The Prestige",
+    "genres": [
+      "Mystery",
+      "Drama"
+    ],
+    "description": "Two stage magicians pursue an increasingly costly rivalry over an impossible illusion."
+  },
+  {
+    "id": "spotlight",
+    "title": "Spotlight",
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "description": "Boston journalists piece together evidence of abuse and institutional cover-ups."
+  },
+  {
+    "id": "the-truman-show",
+    "title": "The Truman Show",
+    "genres": [
+      "Drama",
+      "Satire"
+    ],
+    "description": "An insurance salesman begins to notice rehearsed patterns in his seemingly ordinary hometown."
+  },
+  {
+    "id": "groundhog-day",
+    "title": "Groundhog Day",
+    "genres": [
+      "Comedy",
+      "Fantasy"
+    ],
+    "description": "A cynical television weatherman keeps reliving the same winter holiday."
+  },
+  {
+    "id": "paddington-2",
+    "title": "Paddington 2",
+    "genres": [
+      "Comedy",
+      "Family"
+    ],
+    "description": "A polite bear does odd jobs to buy a gift and is framed when it disappears."
+  },
+  {
+    "id": "the-grand-budapest-hotel",
+    "title": "The Grand Budapest Hotel",
+    "genres": [
+      "Comedy",
+      "Adventure"
+    ],
+    "description": "A concierge and his apprentice become entangled in a dispute over a valuable painting."
+  },
+  {
+    "id": "little-women",
+    "title": "Little Women",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "description": "Four sisters grow up with different hopes for work, love, and independence."
+  },
+  {
+    "id": "past-lives",
+    "title": "Past Lives",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "description": "Childhood friends reunite in New York and consider where their diverging lives could have led."
+  },
+  {
+    "id": "before-sunrise",
+    "title": "Before Sunrise",
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "description": "Two travelers meet on a train and spend a night talking as they walk through Vienna."
+  },
+  {
+    "id": "sing-street",
+    "title": "Sing Street",
+    "genres": [
+      "Music",
+      "Comedy"
+    ],
+    "description": "A teenager in Dublin forms a band to impress a girl and finds a way to express himself."
+  },
+  {
+    "id": "whiplash",
+    "title": "Whiplash",
+    "genres": [
+      "Music",
+      "Drama"
+    ],
+    "description": "An ambitious jazz drummer practices under an instructor who pushes him toward exhaustion."
+  },
+  {
+    "id": "song-of-the-sea",
+    "title": "Song of the Sea",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "description": "Two siblings travel home through a world of Irish folklore after discovering a family connection to selkies."
+  },
+  {
+    "id": "the-farewell",
+    "title": "The Farewell",
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "description": "A Chinese American writer returns to China, where relatives plan a wedding to conceal a diagnosis from their grandmother."
+  },
+  {
+    "id": "hunt-for-the-wilderpeople",
+    "title": "Hunt for the Wilderpeople",
+    "genres": [
+      "Adventure",
+      "Comedy"
+    ],
+    "description": "A foster child and his reluctant guardian wander into the New Zealand bush and spark a search."
+  },
+  {
+    "id": "anatomy-of-a-fall",
+    "title": "Anatomy of a Fall",
+    "genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "description": "A writer faces trial after her husband falls from their mountain home, and their son weighs what he knows."
+  },
+  {
+    "id": "the-iron-giant",
+    "title": "The Iron Giant",
+    "genres": [
+      "Animation",
+      "Science fiction"
+    ],
+    "description": "A boy befriends a giant robot and tries to protect it from a government investigator."
+  },
+  {
+    "id": "moneyball",
+    "title": "Moneyball",
+    "genres": [
+      "Drama",
+      "Sports"
+    ],
+    "description": "A baseball general manager uses statistics to build a competitive team with a modest budget."
+  },
+  {
+    "id": "parasite",
+    "title": "Parasite",
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "description": "A struggling family takes jobs in a wealthy household, where carefully kept secrets upset the arrangement."
+  }
+]
