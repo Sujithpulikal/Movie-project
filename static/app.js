@@ -99,6 +99,17 @@ function addMessage(role, text) {
   return body;
 }
 
+function renderReply(body, reply) {
+  const content = document.createDocumentFragment();
+  let offset = 0;
+  for (const match of reply.matchAll(/\*\*([^*\n]+)\*\*/g)) {
+    content.append(reply.slice(offset, match.index), element("strong", match[1]));
+    offset = match.index + match[0].length;
+  }
+  content.append(reply.slice(offset));
+  body.replaceChildren(content);
+}
+
 async function readChat(response, onEvent) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -165,7 +176,7 @@ chatForm.addEventListener("submit", async (event) => {
         reply += event.text;
         if (!replyBody && reply.trim()) replyBody = addMessage("Gemini", "");
         if (replyBody) {
-          replyBody.textContent = reply;
+          renderReply(replyBody, reply);
           firstText ??= performance.now() - start;
           chatStatus.textContent = "Gemini is replying…";
           scrollChat();

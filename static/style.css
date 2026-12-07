@@ -61,7 +61,7 @@ button:disabled { opacity: .65; cursor: wait; }
 .ranking .score { color: var(--accent); font-size: .85rem; }
 #messages { display: grid; gap: .6rem; max-height: 25rem; overflow: auto; }
 .message p { white-space: pre-wrap; margin-top: .25rem; }
-.message strong { color: var(--accent); }
+.message > strong { color: var(--accent); }
 [role="status"]:not(:empty), #metrics:not(:empty) { margin-top: .75rem; color: var(--muted); }
 @media (max-width: 38rem) {
   .search-form, #results.compare { grid-template-columns: 1fr; }
