@@ -100,13 +100,16 @@ function addMessage(role, text) {
 }
 
 function renderReply(body, reply) {
+  const text = reply.replace(/^([ \t]*)\*[ \t]+(?=\S)/gm, "$1• ");
   const content = document.createDocumentFragment();
   let offset = 0;
-  for (const match of reply.matchAll(/\*\*([^*\n]+)\*\*/g)) {
-    content.append(reply.slice(offset, match.index), element("strong", match[1]));
+  const emphasis = /\*\*([^*\n]+)\*\*|(?<!\*)\*(?![\s*])([^*\n]+)\*(?!\*)/g;
+  for (const match of text.matchAll(emphasis)) {
+    const formatted = match[1] === undefined ? element("em", match[2]) : element("strong", match[1]);
+    content.append(text.slice(offset, match.index), formatted);
     offset = match.index + match[0].length;
   }
-  content.append(reply.slice(offset));
+  content.append(text.slice(offset));
   body.replaceChildren(content);
 }
 

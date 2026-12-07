@@ -157,7 +157,12 @@ def create_app(transport=None, cache_dir=ROOT / ".cache"):
             await gemini.http.aclose()
 
     app = FastAPI(lifespan=lifespan)
-    app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+    static_dir = ROOT / "static"
+    app.mount("/static", StaticFiles(directory=static_dir), name="static")
+    asset_versions = {
+        name: hashlib.sha256((static_dir / name).read_bytes()).hexdigest()[:12]
+        for name in ("app.js", "style.css")
+    }
     templates = Jinja2Templates(directory=ROOT / "templates")
 
     @app.get("/")
@@ -165,7 +170,11 @@ def create_app(transport=None, cache_dir=ROOT / ".cache"):
         state = request.app.state
         return templates.TemplateResponse(
             request, "index.html",
-            {"count": len(state.movies), "setup": None if state.gemini.settings.key else SETUP},
+            {
+                "count": len(state.movies),
+                "setup": None if state.gemini.settings.key else SETUP,
+                "asset_versions": asset_versions,
+            },
         )
 
     @app.post("/api/search")

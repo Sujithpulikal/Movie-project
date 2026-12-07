@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gemini Movie Finder</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
-  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css').include_query_params(v=asset_versions['style.css']) }}">
+  <script src="{{ url_for('static', path='/app.js').include_query_params(v=asset_versions['app.js']) }}" defer></script>
 </head>
 <body>
   <header class="masthead">
