@@ -154,6 +154,13 @@ chatForm.addEventListener("submit", async (event) => {
     const response = await post("/api/chat", request, controller.signal);
     await readChat(response, (event) => {
       if (controller.signal.aborted) return;
+      if (event.type === "retry") {
+        reply = "";
+        replyBody?.parentElement.remove();
+        replyBody = undefined;
+        firstText = undefined;
+        chatStatus.textContent = "Retrying Gemini…";
+      }
       if (event.type === "text") {
         reply += event.text;
         if (!replyBody && reply.trim()) replyBody = addMessage("Gemini", "");

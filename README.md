@@ -2,6 +2,8 @@
 
 Search a local catalog of 32 films by word overlap or meaning. Use the chat panel to study Gemini streaming, conversation history, and token usage.
 
+![Gemini Movie Finder showing the catalog search and chat panels](docs/movie-finder.png)
+
 ## Ubuntu setup
 
 Use Python 3.11 or newer.
@@ -32,6 +34,8 @@ python -m uvicorn main:app --reload --port 8001
 ```
 
 Open [http://127.0.0.1:8001](http://127.0.0.1:8001). Restart the server after editing `.env`, or after editing the catalog while reload only watches Python files. Use **Compare** to see word overlap beside cosine similarity.
+
+Try asking **Chat with Gemini** for three mind-bending sci-fi movies like *Interstellar*, with one spoiler-free reason to watch each. Chat retries temporary Gemini failures up to twice and clears any partial text before each retry. If your configured chat model keeps returning HTTP 503, try setting `GEMINI_CHAT_MODEL=gemini-flash-lite-latest` in `.env` and restarting the server.
 
 ## Read the code
 

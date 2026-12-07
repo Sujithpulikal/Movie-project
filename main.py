@@ -1,6 +1,6 @@
 """FastAPI routes, catalog validation and local ranking."""
 import asyncio
-from contextlib import asynccontextmanager
+from contextlib import aclosing, asynccontextmanager
 import hashlib
 import json
 from pathlib import Path
@@ -212,33 +212,47 @@ async def chat_events(gemini, body):
     config = body.model_dump(include={"temperature", "top_p"}, exclude_none=True)
     if "top_p" in config:
         config["topP"] = config.pop("top_p")
-    usage = {}
-    finish = None
-    visible = False
-    error = None
-    try:
-        async for chunk in gemini.stream_chat(contents, config):
-            usage.update(chunk.get("usageMetadata", {}))
-            block = chunk.get("promptFeedback", {}).get("blockReason")
-            if block:
-                error = f"Gemini blocked the prompt ({block})."
-                break
-            if "error" in chunk:
-                error = "Gemini reported an error during streaming."
-                break
-            for candidate in chunk.get("candidates", [])[:1]:
-                finish = candidate.get("finishReason") or finish
-                for part in candidate.get("content", {}).get("parts", []):
-                    if part.get("text") and not part.get("thought"):
-                        text = part["text"]
-                        visible = visible or bool(text.strip())
-                        yield event("text", text=text)
-    except GeminiError as exc:
-        error = str(exc)
-    except (AttributeError, TypeError):
-        error = "Gemini returned an unexpected streaming response."
-    if not error and (finish != "STOP" or not visible):
-        error = f"Gemini reply was incomplete ({finish or 'missing finish reason'})."
+    for attempt in range(3):
+        usage = {}
+        finish = None
+        visible = False
+        error = None
+        retryable = False
+        try:
+            async with aclosing(gemini.stream_chat(contents, config)) as stream:
+                async for chunk in stream:
+                    usage.update(chunk.get("usageMetadata", {}))
+                    block = chunk.get("promptFeedback", {}).get("blockReason")
+                    if block:
+                        error = f"Gemini blocked the prompt ({block})."
+                        break
+                    if "error" in chunk:
+                        upstream = chunk["error"]
+                        retryable = isinstance(upstream, dict) and (
+                            upstream.get("code") in (408, 500, 502, 503, 504)
+                            or upstream.get("status") in ("INTERNAL", "UNAVAILABLE", "DEADLINE_EXCEEDED")
+                        )
+                        error = "Gemini reported an error during streaming."
+                        break
+                    for candidate in chunk.get("candidates", [])[:1]:
+                        finish = candidate.get("finishReason") or finish
+                        for part in candidate.get("content", {}).get("parts", []):
+                            if part.get("text") and not part.get("thought"):
+                                text = part["text"]
+                                visible = visible or bool(text.strip())
+                                yield event("text", text=text)
+        except GeminiError as exc:
+            error = str(exc)
+            retryable = exc.retryable
+        except (AttributeError, TypeError):
+            error = "Gemini returned an unexpected streaming response."
+        if not error and (finish != "STOP" or not visible):
+            error = f"Gemini reply was incomplete ({finish or 'missing finish reason'})."
+            retryable = finish is None
+        if not retryable or attempt == 2:
+            break
+        yield event("retry")
+        await asyncio.sleep(0.5 * 2 ** attempt)
     yield event(
         "done", complete=error is None, error=error,
         input_tokens=usage.get("promptTokenCount"), output_tokens=usage.get("candidatesTokenCount"),

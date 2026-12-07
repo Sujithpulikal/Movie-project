@@ -15,9 +15,10 @@ BATCH_SIZE = 32
 
 
 class GeminiError(Exception):
-    def __init__(self, message, status=502):
+    def __init__(self, message, status=502, *, retryable=False):
         super().__init__(message)
         self.status = status
+        self.retryable = retryable
 
 
 @dataclass(frozen=True)
@@ -73,7 +74,10 @@ class Gemini:
             raise GeminiError(f"Gemini model {model} is unavailable. Check the model ID and project access.")
         if status == 400:
             raise GeminiError(f"Gemini rejected the request for {model}. Check the API key and model settings.")
-        raise GeminiError(f"Gemini returned HTTP {status}. Try again later.")
+        raise GeminiError(
+            f"Gemini returned HTTP {status}. Try again later.",
+            retryable=status in (408, 500, 502, 503, 504),
+        )
 
     async def stream_chat(self, contents, config):
         self.require_key()
@@ -95,11 +99,11 @@ class Gemini:
                         yield json.loads("\n".join(data))
                         data.clear()
                 if data:
-                    raise GeminiError("Gemini ended the stream in the middle of an event.")
+                    raise GeminiError("Gemini ended the stream in the middle of an event.", retryable=True)
         except httpx.TimeoutException as exc:
-            raise GeminiError("Gemini timed out. Try again.", 504) from exc
+            raise GeminiError("Gemini timed out. Try again.", 504, retryable=True) from exc
         except httpx.HTTPError as exc:
-            raise GeminiError("The connection to Gemini was interrupted.") from exc
+            raise GeminiError("The connection to Gemini was interrupted.", retryable=True) from exc
         except ValueError as exc:
             raise GeminiError("Gemini returned an invalid streaming event.") from exc
 
