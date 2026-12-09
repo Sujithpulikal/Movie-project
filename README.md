@@ -2,7 +2,17 @@
 
 Search a local catalog of 32 films by word overlap or meaning. Use the chat panel to study Gemini streaming, conversation history, and token usage.
 
-![Gemini Movie Finder showing the catalog search and chat panels](docs/movie-finder.png)
+## High-level architecture
+
+```mermaid
+flowchart LR
+    Browser["Browser UI"] <-->|"Search results and streamed chat"| API["FastAPI server"]
+    API -->|"Reads movie data"| Catalog["Local movie catalog (movies.json)"]
+    API <-->|"Reuses or saves catalog embeddings"| Cache["Local embedding cache"]
+    API <-->|"Catalog and query embeddings, streamed chat"| Gemini["Google Gemini API"]
+```
+
+Keyword search uses the local catalog. Semantic search ranks movies by comparing the query embedding with catalog embeddings. The server relays Gemini chat output to the browser as a stream.
 
 ## Ubuntu setup
 
